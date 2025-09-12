@@ -1,7 +1,7 @@
 ---
-版本: v1.0.0
+版本: v1.1.0
 创建时间: 2025-01-12 15:30:00
-最后更新: 2025-01-12 15:30:00
+最后更新: 2025-01-13 10:15:00
 状态: 正式版
 负责人: SpecMaster Team
 ---
@@ -10,9 +10,9 @@
 
 > 专业的规范驱动开发（Specification-Driven Development, SDD）智能助手
 
-[![版本](https://img.shields.io/badge/版本-v1.0.0-blue.svg)](./SpecMasterSystemPrompts.md)
+[![版本](https://img.shields.io/badge/版本-v1.1.0-blue.svg)](./SpecMasterSystemPrompts.md)
 [![状态](https://img.shields.io/badge/状态-正式版-green.svg)](./SpecMasterSystemPrompts.md)
-[![更新](https://img.shields.io/badge/更新-2025--09--12-orange.svg)](./SpecMasterSystemPrompts.md)
+[![更新](https://img.shields.io/badge/更新-2025--01--13-orange.svg)](./SpecMasterSystemPrompts.md)
 
 ## 🎯 项目简介
 
@@ -186,6 +186,12 @@ tech-plans/
 - **次版本号**：功能性修改（v1.1.0）
 - **修订号**：文字修正（v1.0.1）
 
+### v1.1.0 更新内容
+- 🔄 **架构重构**：将技术方案制定分离到独立的TechPlan智能体
+- 📁 **文件分离**：创建TechPlanSystemPrompts.md专门处理技术方案制定
+- 🎯 **职责明确**：SpecMaster专注于业务需求分析和功能设计
+- ✅ **质量优化**：更新质量检查清单，提升工作流程可控性
+
 ## 🚀 快速开始
 
 ### 1. 环境准备
@@ -311,7 +317,8 @@ echo "---" >> specs/001-photo-album-manager/01-overview/goal.md
 ## 📚 文档说明
 
 ### 核心文档
-- **[SpecMasterSystemPrompts.md](./SpecMasterSystemPrompts.md)** - 完整的系统提示词，包含所有工作流程和质量标准
+- **[SpecMasterSystemPrompts.md](./SpecMasterSystemPrompts.md)** - SpecMaster智能体系统提示词，专注于业务需求分析和功能设计
+- **[TechPlanSystemPrompts.md](./TechPlanSystemPrompts.md)** - TechPlan智能体系统提示词，专注于技术方案制定和开发任务分解
 - **[original materials.md](./original%20materials.md)** - 原始参考材料
 - **[spec-driven.md](./spec-driven.md)** - SDD方法论说明
 - **README.md** - 项目介绍和使用指南（本文档）
