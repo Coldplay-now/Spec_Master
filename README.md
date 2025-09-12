@@ -61,29 +61,45 @@ SpecMaster 是一个专业的规范驱动开发（SDD）智能助手，旨在引
 
 ### 🔄 协作关系
 
+> **⚠️ 重要说明**：以下协作关系图严格遵循SDD（Specification-Driven Development）思想，确保规范驱动的开发流程。
+
 ```mermaid
-graph LR
-    A["📋 业务需求"] --> B["🎯 SpecMaster<br/>需求规范制定"]
-    B --> C["📝 Spec规范文档"]
-    C --> D["🔧 TechPlan<br/>技术方案制定"]
-    D --> E["🏗️ 技术方案文档"]
+graph TB
+    A["📋 用户需求"] --> B["SpecMaster<br/>需求规范智能体"]
+    B --> C["📄 Spec规范文档<br/>(可执行规范)"]
+    C --> D["TechPlan<br/>技术方案智能体"]
+    D --> E["🔧 技术方案文档"]
     E --> F["💻 代码实现"]
     
+    %% 一致性校验
+    C -.-> G["🔍 一致性校验"]
+    E -.-> G
+    F -.-> G
+    
     %% 反馈循环
-    E -.-> C
+    G -.-> C
+    G -.-> E
     F -.-> E
-    F -.-> C
     
-    classDef specMaster fill:#4caf50,stroke:#2e7d32,stroke-width:2px,color:#fff
-    classDef techPlan fill:#ff9800,stroke:#e65100,stroke-width:2px,color:#fff
-    classDef document fill:#2196f3,stroke:#1565c0,stroke-width:2px,color:#fff
-    classDef process fill:#9c27b0,stroke:#6a1b9a,stroke-width:2px,color:#fff
+    %% 标注核心理念
+    C -.-> H["规范作为<br/>通用语言"]
+    G -.-> I["持续精化<br/>验证"]
     
-    class B specMaster
-    class D techPlan
-    class C,E document
-    class A,F process
+    style C fill:#e1f5fe
+    style G fill:#fff3e0
+    style H fill:#f3e5f5
+    style I fill:#e8f5e8
 ```
+
+#### 🎯 SDD核心原则体现
+
+1. **规范驱动流程**：用户需求必须先通过SpecMaster转化为规范文档，TechPlan基于规范制定技术方案
+2. **职责清晰分离**：
+   - **SpecMaster**：专注"要什么"（需求分析、功能规范、验收标准）
+   - **TechPlan**：专注"怎么做"（技术架构、模块设计、API契约）
+3. **可执行规范**：Spec规范文档不仅是文档，更是连接业务和技术的可执行主要工件
+4. **持续精化**：通过一致性校验确保规范、方案、代码的一致性
+5. **规范作为通用语言**：规范文档成为业务、产品、技术团队沟通的统一语言
 
 ### 📊 系统提示词详细对比
 
