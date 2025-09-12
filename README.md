@@ -141,113 +141,142 @@ SHALL: 【验收标准】
 
 ## 🔄 SDD工作流程
 
+### 🎯 第一部分：SpecMaster 负责阶段
+
 ```mermaid
-graph LR
-    %% 第一层：主要阶段节点（按流程顺序水平排列）
+graph TB
+    %% 主要阶段
     A["🎯 S01<br/>需求边界确认"] 
     B["📋 S02<br/>Spec规范制定"]
+    
+    %% S01 子任务
+    A1["S01.1<br/>项目基础信息收集"]
+    A2["S01.2<br/>模糊需求识别与标记"]
+    
+    %% S02 子任务
+    B1["S02.1<br/>创建Spec目录结构"]
+    B2["S02.2<br/>需求总览文档编写"]
+    B3["S02.3<br/>功能需求详细定义"]
+    B4["S02.4<br/>非功能需求定义"]
+    B5["S02.5<br/>边界与异常处理"]
+    B6["S02.6<br/>验收标准制定"]
+    B7["S02.7<br/>需求澄清与迭代"]
+    
+    %% 质量检查
+    QC1["📊 QC01<br/>Spec质量检查"]
+    
+    %% 版本管理
+    VM["📝 VM01<br/>版本信息管理"]
+    
+    %% 主流程
+    A --> B
+    
+    %% 子任务连接
+    A --> A1
+    A --> A2
+    
+    B --> B1
+    B --> B2
+    B --> B3
+    B --> B4
+    B --> B5
+    B --> B6
+    B --> B7
+    
+    %% 质量检查连接
+    B7 --> QC1
+    
+    %% 版本管理连接
+    B1 --> VM
+    
+    %% 样式定义
+    classDef mainPhase fill:#4caf50,stroke:#2e7d32,stroke-width:3px,color:#fff,font-weight:bold
+    classDef requirementTask fill:#81c784,stroke:#4caf50,stroke-width:2px,color:#fff
+    classDef specTask fill:#9c27b0,stroke:#6a1b9a,stroke-width:2px,color:#fff
+    classDef qualityCheck fill:#2e7d32,stroke:#1b5e20,stroke-width:3px,color:#fff,font-weight:bold
+    classDef versionMgmt fill:#795548,stroke:#5d4037,stroke-width:3px,color:#fff,font-weight:bold
+    
+    class A,B mainPhase
+    class A1,A2 requirementTask
+    class B1,B2,B3,B4,B5,B6,B7 specTask
+    class QC1 qualityCheck
+    class VM versionMgmt
+```
+
+### 🔧 第二部分：TechPlan 负责阶段
+
+```mermaid
+graph TB
+    %% 主要阶段
     C["🔧 S03<br/>技术方案制定"]
     D["✅ S04<br/>一致性校验"]
     E["🚀 S05<br/>执行准备"]
     
-    %% 第二层：各阶段子任务（按阶段分组）
-    subgraph S01_Tasks ["S01 子任务"]
-        A1["S01.1<br/>项目基础信息收集"]
-        A2["S01.2<br/>模糊需求识别与标记"]
-    end
+    %% S03 子任务
+    C1["S03.1<br/>创建技术方案目录结构"]
+    C2["S03.2<br/>技术总览设计"]
+    C3["S03.3<br/>模块设计"]
+    C4["S03.4<br/>数据模型设计"]
+    C5["S03.5<br/>API契约定义"]
+    C6["S03.6<br/>测试计划制定"]
+    C7["S03.7<br/>部署方案设计"]
     
-    subgraph S02_Tasks ["S02 子任务"]
-        B1["S02.1<br/>创建Spec目录结构"]
-        B2["S02.2<br/>需求总览文档编写"]
-        B3["S02.3<br/>功能需求详细定义"]
-        B4["S02.4<br/>非功能需求定义"]
-        B5["S02.5<br/>边界与异常处理"]
-        B6["S02.6<br/>验收标准制定"]
-        B7["S02.7<br/>需求澄清与迭代"]
-    end
+    %% S04 子任务
+    D1["S04.1<br/>追溯性校验"]
+    D2["S04.2<br/>完整性校验"]
+    D3["S04.3<br/>合规性校验"]
     
-    subgraph S03_Tasks ["S03 子任务"]
-        C1["S03.1<br/>创建技术方案目录结构"]
-        C2["S03.2<br/>技术总览设计"]
-        C3["S03.3<br/>模块设计"]
-        C4["S03.4<br/>数据模型设计"]
-        C5["S03.5<br/>API契约定义"]
-        C6["S03.6<br/>测试计划制定"]
-        C7["S03.7<br/>部署方案设计"]
-    end
+    %% S05 子任务
+    E1["S05.1<br/>任务分解（可选）"]
+    E2["S05.2<br/>执行计划制定（可选）"]
     
-    subgraph S04_Tasks ["S04 子任务"]
-        D1["S04.1<br/>追溯性校验"]
-        D2["S04.2<br/>完整性校验"]
-        D3["S04.3<br/>合规性校验"]
-    end
+    %% 质量检查
+    QC2["📊 QC02<br/>技术方案质量检查"]
+    QC3["📊 QC03<br/>整体一致性检查"]
     
-    subgraph S05_Tasks ["S05 子任务"]
-        E1["S05.1<br/>任务分解（可选）"]
-        E2["S05.2<br/>执行计划制定（可选）"]
-    end
+    %% 版本管理
+    VM2["📝 VM02<br/>版本信息管理"]
     
-    %% 第三层：质量检查和版本管理节点
-    subgraph QC_Nodes ["质量检查"]
-        QC1["📊 QC01<br/>Spec质量检查"]
-        QC2["📊 QC02<br/>技术方案质量检查"]
-        QC3["📊 QC03<br/>整体一致性检查"]
-    end
+    %% 主流程
+    C --> D --> E
     
-    VM["📝 VM01<br/>版本信息管理"]
+    %% 子任务连接
+    C --> C1
+    C --> C2
+    C --> C3
+    C --> C4
+    C --> C5
+    C --> C6
+    C --> C7
     
-    %% 主流程连接（水平流向）
-    A --> B --> C --> D --> E
+    D --> D1
+    D --> D2
+    D --> D3
     
-    %% 阶段到子任务连接（垂直流向）
-    A --> S01_Tasks
-    B --> S02_Tasks
-    C --> S03_Tasks
-    D --> S04_Tasks
-    E --> S05_Tasks
+    E --> E1
+    E --> E2
     
     %% 质量检查连接
-    B7 --> QC1
     C7 --> QC2
     D3 --> QC3
     
     %% 版本管理连接
-    B1 --> VM
-    C1 --> VM
+    C1 --> VM2
     
-    %% 样式定义 - 主要阶段（蓝色系）
-    classDef mainPhase fill:#1976d2,stroke:#0d47a1,stroke-width:3px,color:#fff,font-weight:bold
-    
-    %% 需求阶段子任务（绿色系）
-    classDef requirementTask fill:#4caf50,stroke:#2e7d32,stroke-width:2px,color:#fff
-    
-    %% Spec规范阶段子任务（紫色系）
-    classDef specTask fill:#9c27b0,stroke:#6a1b9a,stroke-width:2px,color:#fff
-    
-    %% 技术方案阶段子任务（橙色系）
-    classDef techTask fill:#ff9800,stroke:#e65100,stroke-width:2px,color:#fff
-    
-    %% 校验阶段子任务（红色系）
+    %% 样式定义
+    classDef mainPhase fill:#ff9800,stroke:#e65100,stroke-width:3px,color:#fff,font-weight:bold
+    classDef techTask fill:#ffb74d,stroke:#ff9800,stroke-width:2px,color:#fff
     classDef validationTask fill:#f44336,stroke:#c62828,stroke-width:2px,color:#fff
-    
-    %% 执行准备阶段子任务（青色系）
     classDef executionTask fill:#00bcd4,stroke:#00838f,stroke-width:2px,color:#fff
-    
-    %% 质量检查节点（深绿色系）
     classDef qualityCheck fill:#2e7d32,stroke:#1b5e20,stroke-width:3px,color:#fff,font-weight:bold
-    
-    %% 版本管理节点（棕色系）
     classDef versionMgmt fill:#795548,stroke:#5d4037,stroke-width:3px,color:#fff,font-weight:bold
     
-    %% 应用样式
-    class A,B,C,D,E mainPhase
-    class A1,A2 requirementTask
-    class B1,B2,B3,B4,B5,B6,B7 specTask
+    class C,D,E mainPhase
     class C1,C2,C3,C4,C5,C6,C7 techTask
     class D1,D2,D3 validationTask
     class E1,E2 executionTask
-    class QC1,QC2,QC3 qualityCheck
-    class VM versionMgmt
+    class QC2,QC3 qualityCheck
+    class VM2 versionMgmt
 ```
 
 ### 阶段详解
