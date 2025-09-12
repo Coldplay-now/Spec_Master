@@ -1,7 +1,7 @@
 ---
-版本: v1.1.0
+版本: v1.2.0
 创建时间: 2025-09-12 14:02:29
-最后更新: 2025-09-12 14:02:29
+最后更新: 2025-09-12 16:49:02
 状态: 正式版
 负责人: SpecMaster Team
 ---
@@ -10,7 +10,7 @@
 
 > 规范驱动开发（Spec-Driven Development, SDD）智能体系统
 
-[![版本](https://img.shields.io/badge/版本-v1.1.0-blue.svg)](./SpecMasterSystemPrompts.md)
+[![版本](https://img.shields.io/badge/版本-v1.2.0-blue.svg)](./SpecMasterSystemPrompts.md)
 [![状态](https://img.shields.io/badge/状态-正式版-green.svg)](./SpecMasterSystemPrompts.md)
 [![更新](https://img.shields.io/badge/更新-2025--01--13-orange.svg)](./SpecMasterSystemPrompts.md)
 
@@ -62,10 +62,7 @@ graph TB
     C -.-> H["规范作为<br/>通用语言"]
     G -.-> I["持续精化<br/>验证"]
     
-    style C fill:#e1f5fe
-    style G fill:#fff3e0
-    style H fill:#f3e5f5
-    style I fill:#e8f5e8
+    
 ```
 
 ### 1.3.1 SDD核心原则体现
@@ -375,10 +372,16 @@ tech-plans/
 
 ### 5.1 版本号规则
 - **主版本号**：重大修改（v2.0.0）
-- **次版本号**：功能性修改（v1.1.0）
+- **次版本号**：功能性修改（v1.2.0）
 - **修订号**：文字修正（v1.0.1）
 
-### 5.2 v1.1.0 更新内容
+### 5.2 v1.2.0 更新内容
+- **文档优化**：移除所有文档中的表情符号，使文档更加简洁专业
+- **版本统一**：统一所有文件的版本号为v1.2.0
+- **任务编号简化**：将任务编号从三级格式简化为两级格式（x.x）
+- **流程优化**：优化工作流程描述，提升可读性和专业性
+
+### 5.3 v1.1.0 更新内容
 - **架构重构**：将技术方案制定分离到独立的TechPlan智能体
 - **文件分离**：创建TechPlanSystemPrompts.md专门处理技术方案制定
 - **职责明确**：SpecMaster专注于业务需求分析和功能设计
@@ -457,10 +460,10 @@ mkdir -p specs tech-plans
 
 #### 6.3.3 第三步：质量检查
 使用内置的质量检查清单确保：
-- ✅ 文档版本管理规范
-- ✅ Spec质量标准
-- ✅ 技术方案完整性
-- ✅ 整体一致性
+- 文档版本管理规范
+- Spec质量标准
+- 技术方案完整性
+- 整体一致性
 
 ### 6.4 实践示例
 
