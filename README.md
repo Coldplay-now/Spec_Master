@@ -22,6 +22,89 @@ SpecMaster 是一个专业的规范驱动开发（SDD）智能助手，旨在引
 
 在传统开发中，代码是王者，规范服务于代码。而SDD反转了这种权力结构：**规范不服务代码——代码服务规范**。规范成为可执行的主要工件，代码成为其在特定语言和框架中的表达。
 
+## 📦 项目组成
+
+本项目包含两个核心的AI系统提示词，分别负责SDD流程中的不同阶段：
+
+### 🎯 SpecMaster 系统提示词
+**文件**: <mcfile name="SpecMasterSystemPrompts.md" path="/Users/xt/Desktop/code/trae/SpecMaster/SpecMasterSystemPrompts.md"></mcfile>
+
+**职责范围**：
+- 📋 **需求分析与澄清** - 从模糊需求到清晰的业务意图
+- 📝 **功能规范制定** - 创建无技术细节的纯业务规范
+- 🔍 **需求边界确认** - 识别和标记模糊需求点
+- ✅ **验收标准定义** - 制定可测试的验收条件
+- 🔄 **需求迭代管理** - 处理需求变更和澄清过程
+
+**适用场景**：
+- 项目初期的需求收集和分析
+- 业务规范文档的编写
+- 产品经理与开发团队的需求对齐
+- 用户故事和验收标准的制定
+
+### 🔧 TechPlan 系统提示词
+**文件**: <mcfile name="TechPlanSystemPrompts.md" path="/Users/xt/Desktop/code/trae/SpecMaster/TechPlanSystemPrompts.md"></mcfile>
+
+**职责范围**：
+- 🏗️ **技术架构设计** - 将业务规范转化为技术方案
+- 📐 **模块设计规划** - 系统模块划分和接口定义
+- 🗄️ **数据模型设计** - 数据库结构和数据流设计
+- 🔌 **API契约定义** - 接口规范和通信协议
+- 🧪 **测试计划制定** - 技术测试策略和用例设计
+- 🚀 **部署方案设计** - 系统部署和运维方案
+
+**适用场景**：
+- 技术方案的详细设计
+- 系统架构的规划和优化
+- 开发团队的技术实施指导
+- 技术债务的评估和重构
+
+### 🔄 协作关系
+
+```mermaid
+graph LR
+    A["📋 业务需求"] --> B["🎯 SpecMaster<br/>需求规范制定"]
+    B --> C["📝 Spec规范文档"]
+    C --> D["🔧 TechPlan<br/>技术方案制定"]
+    D --> E["🏗️ 技术方案文档"]
+    E --> F["💻 代码实现"]
+    
+    %% 反馈循环
+    E -.-> C
+    F -.-> E
+    F -.-> C
+    
+    classDef specMaster fill:#4caf50,stroke:#2e7d32,stroke-width:2px,color:#fff
+    classDef techPlan fill:#ff9800,stroke:#e65100,stroke-width:2px,color:#fff
+    classDef document fill:#2196f3,stroke:#1565c0,stroke-width:2px,color:#fff
+    classDef process fill:#9c27b0,stroke:#6a1b9a,stroke-width:2px,color:#fff
+    
+    class B specMaster
+    class D techPlan
+    class C,E document
+    class A,F process
+```
+
+### 📁 项目文件结构
+
+```
+SpecMaster/
+├── README.md                    # 项目说明文档（本文件）
+├── SpecMasterSystemPrompts.md   # 需求和功能设计规范系统提示词
+├── TechPlanSystemPrompts.md     # 技术设计规范系统提示词
+├── LICENSE                      # 开源许可证
+├── .gitignore                   # Git忽略文件配置
+├── original materials.md        # 原始参考资料
+└── spec-driven.md              # SDD方法论详细说明
+```
+
+### 🎯 使用建议
+
+1. **顺序使用**：先使用SpecMaster进行需求分析，再使用TechPlan进行技术设计
+2. **角色分工**：产品经理/业务分析师使用SpecMaster，技术负责人/架构师使用TechPlan
+3. **迭代协作**：两个系统提示词可以交替使用，形成需求-技术的迭代优化循环
+4. **文档同步**：确保Spec规范和技术方案文档的版本同步和一致性
+
 ## ✨ 核心特性
 
 ### 🔄 六大核心原则
@@ -59,7 +142,7 @@ SHALL: 【验收标准】
 ## 🔄 SDD工作流程
 
 ```mermaid
-graph TB
+graph LR
     %% 第一层：主要阶段节点（按流程顺序水平排列）
     A["🎯 S01<br/>需求边界确认"] 
     B["📋 S02<br/>Spec规范制定"]
