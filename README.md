@@ -59,7 +59,7 @@ SHALL: 【验收标准】
 ## 🔄 SDD工作流程
 
 ```mermaid
-flowchart TD
+flowchart LR
     A["🎯 需求边界确认"] --> B["📋 Spec规范制定"]
     B --> C["🔧 技术方案制定"]
     C --> D["✅ 一致性校验"]
