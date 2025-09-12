@@ -65,9 +65,9 @@ SpecMaster 是一个专业的规范驱动开发（SDD）智能助手，旨在引
 
 ```mermaid
 graph TB
-    A["📋 用户需求"] --> B["SpecMaster<br/>需求规范智能体"]
+    A["📋 用户需求"] --> B["SpecMaster<br/>需求规范智能体<br/>(SpecMasterSystemPrompts.md)"]
     B --> C["📄 Spec规范文档<br/>(可执行规范)"]
-    C --> D["TechPlan<br/>技术方案智能体"]
+    C --> D["TechPlan<br/>技术方案智能体<br/>(TechPlanSystemPrompts.md)"]
     D --> E["🔧 技术方案文档"]
     E --> F["💻 代码实现"]
     
