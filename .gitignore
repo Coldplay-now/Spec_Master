@@ -48,6 +48,10 @@ pids/
 *.pid.lock
 
 # Coverage directory used by tools like istanbul
+
+# Project specific files to ignore
+original materials.md
+系统提示词对比表.md
 coverage/
 
 # nyc test coverage
