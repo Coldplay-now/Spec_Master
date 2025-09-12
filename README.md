@@ -8,7 +8,7 @@
 
 # 1. SpecMaster
 
-> 规范驱动开发（Spec-Driven Development, SDD）智能体系统
+> 规范驱动开发（Spec-Driven Development, SDD）智能体系统提示词。
 
 [![版本](https://img.shields.io/badge/版本-v1.2.0-blue.svg)](./SpecMasterSystemPrompts.md)
 [![状态](https://img.shields.io/badge/状态-正式版-green.svg)](./SpecMasterSystemPrompts.md)
