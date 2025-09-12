@@ -472,7 +472,7 @@ cat SpecMasterSystemPrompts.md
 
 #### 方式二：集成到AI助手
 1. 复制 `SpecMasterSystemPrompts.md` 的内容
-2. 将其作为系统提示词配置到你的AI助手中
+2. 将其作为系统提示词配置到你的AI-IDE的自定义Agent智能体中
 3. 开始使用SDD工作流程
 
 ### 3. 使用流程
